@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — TravelBooking{% endblock %}
+
+{% block content %}
+<div class="auth-center">
+  <div>
+    <h1 class="page-title">Регистрация</h1>
+
+    <form id="regForm" class="card auth-card">
+      {% csrf_token %}
+
+      <div class="field">
+        <label>Имя</label>
+        <input name="name" type="text">
+        <div class="err" data-err-for="name"></div>
+      </div>
+
+      <div class="field">
+        <label>Фамилия</label>
+        <input name="surname" type="text">
+        <div class="err" data-err-for="surname"></div>
+      </div>
+
+      <div class="field">
+        <label>Отчество</label>
+        <input name="patronymic" type="text">
+        <div class="err" data-err-for="patronymic"></div>
+      </div>
+
+      <div class="field">
+        <label>Логин</label>
+        <input name="login" type="text">
+        <div class="err" data-err-for="login"></div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input name="email" type="email">
+        <div class="err" data-err-for="email"></div>
+      </div>
+
+      <div class="field">
+        <label>Пароль</label>
+        <input name="password" type="password">
+        <div class="err" data-err-for="password"></div>
+      </div>
+
+      <div class="field">
+        <label>Повтор пароля</label>
+        <input name="password_repeat" type="password">
+        <div class="err" data-err-for="password_repeat"></div>
+      </div>
+
+      <label style="display:flex; gap:10px; align-items:center; margin-top:10px;">
+        <input name="rules" type="checkbox">
+        <span>Согласие с правилами регистрации</span>
+      </label>
+      <div class="err" data-err-for="rules"></div>
+
+      <div class="err" data-err-for="__all__"></div>
+
+      <button class="btn btn--primary" type="submit">Зарегистрироваться</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('regForm');
+
+  function clearErrors() {
+    document.querySelectorAll('[data-err-for]').forEach(el => el.textContent = '');
+  }
+
+  function setErrors(errors) {
+    for (const key in errors) {
+      const el = document.querySelector(`[data-err-for="${key}"]`);
+      if (el) el.textContent = errors[key].join(' ');
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const res = await fetch("{% url 'accounts:register' %}", {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      window.location.href = data.redirect_url || "/";
+      return;
+    }
+
+    const data = await res.json();
+    if (data && data.errors) setErrors(data.errors);
+    else setErrors({"__all__": ["Ошибка отправки формы."]});
+  });
+</script>
+{% endblock %}
