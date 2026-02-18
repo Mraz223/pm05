@@ -1,34 +1,360 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; color: #111; }
-.container { width: min(1100px, 92%); margin: 0 auto; }
+:root{
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted:#64748b;
+    --line:#e5e7eb;
+    --shadow: 0 14px 35px rgba(15,23,42,.08);
+    --radius: 18px;
+  }
+  
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  
+  .container{ width:min(1100px, 92%); margin:0 auto; }
+  
+  .header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .header__inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:18px; padding:14px 0;
+  }
+  
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
+  .brand__logo{ width:56px; height:56px; display:block; }
+  .brand__name{ font-weight:900; letter-spacing:.2px; }
+  
+  .nav{ display:flex; gap:6px; padding:6px; border:1px solid var(--line); background:#fff; border-radius:999px; }
+  .nav__link{
+    text-decoration:none; color:var(--text);
+    padding:10px 14px; border-radius:999px; font-weight:700;
+  }
+  .nav__link:hover{ background:#f1f5f9; }
+  
+  .auth{ display:flex; gap:10px; align-items:center; }
+  
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:10px 14px; border-radius:999px;
+    text-decoration:none; font-weight:800;
+    border:1px solid transparent;
+  }
+  .btn--ghost{ background:#fff; border-color:var(--line); color:var(--text); }
+  .btn--ghost:hover{ background:#f8fafc; }
+  .btn--primary{ background:#0f172a; color:#fff; }
+  .btn--primary:hover{ opacity:.92; }
+  
+  .main{ padding:26px 0 56px; }
+  
+  .hero{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap:18px;
+    align-items:stretch;
+    margin-top:10px;
+  }
+  @media (max-width: 900px){
+    .hero{ grid-template-columns: 1fr; }
+  }
+  
+  .card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  
+  .hero__left{ padding:22px; }
+  .hero__title{ margin:0 0 8px; font-size:38px; line-height:1.1; letter-spacing:-.4px; }
+  .hero__subtitle{ margin:0; color:var(--muted); font-size:16px; }
+  
+  .hero__right{
+    padding:18px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .badge{
+    display:inline-flex; gap:8px; align-items:center;
+    padding:10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background:#fff;
+    font-weight:800;
+  }
+  .badge span{ color: var(--muted); font-weight:700; }
+  
+  .section{ margin-top:18px; }
+  .section__title{ margin:0 0 10px; font-size:18px; font-weight:900; }
+  
+ /* ===== SLIDER (баннер) ===== */
+.slider.card{
+    padding: 18px;
+  }
+  
+  .slider-head{
+    font-weight: 900;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .swiper{
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+  }
+  
+  .swiper-slide{
+    height: 480px;              /* СДЕЛАЛИ ВЫШЕ */
+  }
+  
+  @media (max-width: 900px){
+    .swiper-slide{ height: 340px; }
+  }
+  
+  /* сам слайд */
+  .slide{
+    height:100%;
+    padding: 26px;
+    display:flex;
+    align-items:flex-end;
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+  }
+  
+  /* затемнение снизу для читаемости текста поверх будущих картинок */
+  .slide::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1000px 500px at 20% 20%, rgba(255,255,255,.25), transparent 60%),
+      linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08));
+  }
+  
+  /* фон-заглушки (пока нет картинок) */
+  .slide--sea{ background: linear-gradient(135deg, #60a5fa, #22c55e); }
+  .slide--mountain{ background: linear-gradient(135deg, #a78bfa, #38bdf8); }
+  .slide--city{ background: linear-gradient(135deg, #fb7185, #f59e0b); }
+  
+  /* текст-блок */
+  .slide__content{
+    position:relative;
+    max-width: 460px;           /* МЕНЬШЕ, чтобы не съедал баннер */
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  }
+  
+  .slide__title{
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 6px;
+  }
+  
+  .slide__desc{
+    margin: 0;
+    color:#64748b;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  
+  /* стрелки помягче */
+  .swiper-button-prev, .swiper-button-next{
+    width: 48px; height: 48px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.92);
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 22px rgba(15,23,42,.14);
+  }
+  
+  .swiper-button-prev::after, .swiper-button-next::after{
+    font-size: 16px;
+    font-weight: 900;
+    color:#0f172a;
+  }
+  
+  /* точки снизу чуть заметнее */
+  .swiper-pagination-bullet{ opacity: .35; }
+  .swiper-pagination-bullet-active{ opacity: 1; }
+  
+  
+  .swiper-button-prev, .swiper-button-next{
+    width:44px; height:44px;
+    border-radius:999px;
+    background: rgba(255,255,255,.92);
+    border:1px solid var(--line);
+    box-shadow: 0 10px 22px rgba(15,23,42,.12);
+  }
+  .swiper-button-prev::after, .swiper-button-next::after{ font-size:16px; font-weight:900; color:#0f172a; }
+  
+  .swiper-pagination-bullet{ opacity:.35; }
+  .swiper-pagination-bullet-active{ opacity:1; }
 
-.header { border-bottom: 1px solid #eee; background: #fff; position: sticky; top: 0; }
-.header__inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 18px; }
 
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-.brand__logo { width: 34px; height: 34px; display: block; }
-.brand__name { font-weight: 800; }
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9; /* НЕ белый фон */
+    color: #0f172a;
+  }
+  
+  .card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:18px;
+    box-shadow: 0 14px 35px rgba(15,23,42,.08);
+  }
+  
+  .hero-title{
+    margin: 14px 0 6px;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+  }
+  
+  .hero-subtitle{
+    margin: 0 0 18px;
+    color:#64748b;
+    font-size: 16px;
+  }
+  
+  .slider{
+    padding: 16px;
+  }
+  
+  .slider-head{
+    font-weight: 900;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  
+  .swiper{
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  
+  /* СДЕЛАЛИ БОЛЬШЕ */
+  .swiper-slide{
+    height: 420px; /* было меньше — теперь большой баннер */
+  }
+  
+  @media (max-width: 900px){
+    .swiper-slide{ height: 320px; }
+  }
+  
+  .slide{
+    height:100%;
+    padding: 18px;
+    display:flex;
+    align-items:flex-end;
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+  }
+  
+  /* пока вместо картинок — красивые градиенты */
+  .slide--sea{ background: linear-gradient(135deg, #60a5fa, #22c55e); }
+  .slide--mountain{ background: linear-gradient(135deg, #a78bfa, #38bdf8); }
+  .slide--city{ background: linear-gradient(135deg, #fb7185, #f59e0b); }
+  
+  /* затемнение сверху, чтобы текст читался поверх будущих картинок */
+  .slide::before{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,.05));
+  }
+  
+  .slide__content{
+    position:relative;
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 16px;
+    padding: 14px 16px;
+    max-width: 520px;
+  }
+  
+  .slide__title{
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 4px;
+  }
+  
+  .slide__desc{
+    margin: 0;
+    color:#64748b;
+    font-weight: 700;
+  }
+  
+  .swiper-button-prev, .swiper-button-next{
+    width: 46px; height: 46px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.92);
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 22px rgba(15,23,42,.12);
+  }
+  
+  .swiper-button-prev::after, .swiper-button-next::after{
+    font-size: 16px;
+    font-weight: 900;
+    color:#0f172a;
+  }
 
-.nav { display: flex; gap: 14px; }
-.nav__link { text-decoration: none; color: #111; padding: 8px 10px; border-radius: 10px; }
-.nav__link:hover { background: #f3f3f3; }
 
-.auth { display: flex; gap: 10px; }
+/* FORCE slider size (override) */
+.slider .swiper{ height: 400px; }
+.slider .swiper-slide{ height: 400px; }
 
-.btn { display: inline-block; padding: 9px 12px; border-radius: 12px; text-decoration: none; font-weight: 700; }
-.btn--ghost { border: 1px solid #ddd; color: #111; }
-.btn--primary { background: #111; color: #fff; }
+@media (max-width: 900px){
+  .slider .swiper{ height: 340px; }
+  .slider .swiper-slide{ height: 340px; }
+}
 
-.main { padding: 22px 0 40px; }
-.hero-title { margin: 8px 0 6px; font-size: 34px; }
-.hero-subtitle { margin: 0 0 18px; color: #555; }
+/* make slide fill */
+.slider .slide{ height: 100%; }
 
-.page-title { margin: 0 0 10px; font-size: 28px; }
-.muted { color: #666; }
+/* move arrows a bit inward */
+.slider .swiper-button-prev{ left: 14px; }
+.slider .swiper-button-next{ right: 14px; }
 
-.slider { margin-top: 18px; }
-.swiper { width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid #eee; }
-.slide { height: 320px; display: flex; align-items: flex-end; padding: 18px; background: #f5f5f5; }
-.slide__text { background: rgba(255,255,255,.92); padding: 12px 14px; border-radius: 14px; max-width: 420px; }
-.slide__title { font-size: 20px; font-weight: 900; }
-.slide__desc { color: #555; margin-top: 4px; }
+/* move pagination a bit up */
+.slider .swiper-pagination{ bottom: 12px !important; }
+
+/* Controls position — nicer */
+.slider .swiper-button-prev,
+.slider .swiper-button-next{
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .95;
+}
+
+.slider .swiper-button-prev{ left: 18px; }
+.slider .swiper-button-next{ right: 18px; }
+
+/* pagination a bit higher + safe padding */
+.slider .swiper-pagination{
+  bottom: 18px !important;
+}
+
+.slider .slide{
+  padding-bottom: 56px; /* чтобы точки не налезали на контент */
+}
+
+.slide__content{
+    max-width: 440px;
+    padding: 16px 18px;
+  }
+
+
+  

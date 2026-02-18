@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Главная — TravelBooking{% endblock %}
 
 {% block extra_head %}
@@ -7,29 +8,66 @@
 
 {% block content %}
   <h1 class="hero-title">Путешествия без лишних хлопот</h1>
-  <p class="hero-subtitle">Выбирайте туры, бронируйте онлайн и собирайте чемодан.</p>
+  <p class="hero-subtitle">Выбирайте туры, бронируйте онлайн и собираайте чемодан.</p>
 
-  <div class="slider">
+  <div class="slider card">
+    <div class="slider-head">Подборки туров</div>
+
     <div class="swiper">
       <div class="swiper-wrapper">
-        <div class="swiper-slide slide">
-          <div class="slide__text">
-            <div class="slide__title">Горные маршруты</div>
-            <div class="slide__desc">Комфортные туры и лучшие виды</div>
+
+        <!-- 1) Пляжные туры -->
+        <div class="swiper-slide">
+          <div class="slide"
+               style="background-image:url('{% static 'img/beach.jpg' %}');
+                      background-size:cover;
+                      background-position:center;">
+            <div class="slide__content">
+              <div class="slide__title">Пляжные туры</div>
+              <div class="slide__desc">Отели у моря и лучшие курорты</div>
+            </div>
           </div>
         </div>
-        <div class="swiper-slide slide">
-          <div class="slide__text">
-            <div class="slide__title">Морской отдых</div>
-            <div class="slide__desc">Тёплые страны и чистые пляжи</div>
+
+        <!-- 2) Морской отдых -->
+        <div class="swiper-slide">
+          <div class="slide"
+               style="background-image:url('{% static 'img/iko.jpg' %}');
+                      background-size:cover;
+                      background-position:center;">
+            <div class="slide__content">
+              <div class="slide__title">Экотуры</div>
+              <div class="slide__desc">Природа, заповедники и активный отдых</div>
+            </div>
           </div>
         </div>
-        <div class="swiper-slide slide">
-          <div class="slide__text">
-            <div class="slide__title">Городские экскурсии</div>
-            <div class="slide__desc">Культура, еда и впечатления</div>
+
+        <!-- 3) Горные маршруты -->
+        <div class="swiper-slide">
+          <div class="slide"
+               style="background-image:url('{% static 'img/mountains.jpg' %}');
+                      background-size:cover;
+                      background-position:center;">
+            <div class="slide__content">
+              <div class="slide__title">Горные маршруты</div>
+              <div class="slide__desc">Комфортные туры и лучшие виды</div>
+            </div>
           </div>
         </div>
+
+        <!-- 4) Городские экскурсии -->
+        <div class="swiper-slide">
+          <div class="slide"
+               style="background-image:url('{% static 'img/city.jpg' %}');
+                      background-size:cover;
+                      background-position:center;">
+            <div class="slide__content">
+              <div class="slide__title">Городские экскурсии</div>
+              <div class="slide__desc">Культура, кухня и впечатления</div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <div class="swiper-pagination"></div>
@@ -42,7 +80,9 @@
   <script>
     new Swiper('.swiper', {
       loop: true,
-      pagination: { el: '.swiper-pagination' },
+      speed: 700,
+      autoplay: { delay: 3500, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
       navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
     });
   </script>
