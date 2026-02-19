@@ -28,12 +28,29 @@ class Tour(models.Model):
         return self.title
     
 class Order(models.Model):
+    STATUS_CART = "cart"
+    STATUS_NEW = "new"
+    STATUS_CONFIRMED = "confirmed"
+    STATUS_CANCELED = "canceled"
+
+    STATUS_CHOICES = [
+        (STATUS_CART, "Корзина"),
+        (STATUS_NEW, "Новый"),
+        (STATUS_CONFIRMED, "Подтвержден"),
+        (STATUS_CANCELED, "Отменен"),
+    ]
+
+
+
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
-    is_confirmed = models.BooleanField(default=False)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_CART)
 
     def total(self):
         return sum(i.total() for i in self.items.all())
+
+    def __str__(self):
+        return f"Заказ #{self.id} ({self.get_status_display()})"
 
 
 class OrderItem(models.Model):

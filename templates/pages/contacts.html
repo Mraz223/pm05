@@ -1,8 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Контакты — TravelBooking{% endblock %}
+
 {% block content %}
-  <h1 class="page-title">Контакты</h1>
-  <p><b>Адрес:</b> г. Москва, ул. Примерная, 10</p>
-  <p><b>Телефон:</b> +7 (999) 123-45-67</p>
-  <p><b>Email:</b> travelbooking@example.com</p>
+<h1 class="page-title">Контакты</h1>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+  <div class="card" style="padding:16px;">
+    <div style="font-weight:900; margin-bottom:10px;">Свяжитесь с нами</div>
+    <div style="display:grid; gap:8px; color:#0f172a;">
+      <div><b>Адрес:</b> г. Москва, ул. Примерная, д. 10</div>
+      <div><b>Телефон:</b> +7 (999) 123-45-67</div>
+      <div><b>Email:</b> support@travelbooking.ru</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <div style="font-weight:900; margin-bottom:10px;">Карта</div>
+    <img src="/static/img/map.jpg" alt="Карта"
+         style="width: 700px; height:360px; object-fit:cover; border-radius:14px; display:block;">
+  </div>
+</div>
 {% endblock %}

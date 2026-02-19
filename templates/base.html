@@ -26,7 +26,9 @@
       
           <div class="auth">
             {% if user.is_authenticated %}
-              <span style="font-weight:800;">Привет, {{ user.username }}</span>
+            <a href="{% url 'tours:profile' %}" style="font-weight:800; text-decoration:none; color:inherit;">
+              Привет, {{ user.username }}
+            </a>
               <form method="post" action="{% url 'accounts:logout' %}" style="margin:0;">
                 {% csrf_token %}
                 <button class="btn btn--ghost" type="submit">Выход</button>

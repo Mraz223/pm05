@@ -5,88 +5,100 @@
 <h1 class="page-title">Корзина</h1>
 
 {% if order and order.items.all %}
-  <div style="display:grid; grid-template-columns: 1fr 320px; gap:16px; align-items:start;">
+  <!-- Контент корзины (две колонки) -->
+  <div id="cartWrap">
+    <div style="display:grid; grid-template-columns: 1fr 320px; gap:16px; align-items:start;">
 
-    <!-- Список товаров -->
-    <div class="card" style="padding:14px;">
-      <div style="font-weight:900; margin-bottom:12px;">Выбранные туры</div>
+      <!-- Список туров -->
+      <div class="card" style="padding:14px;">
+        <div style="font-weight:900; margin-bottom:12px;">Выбранные туры</div>
 
-      <div style="display:grid; gap:12px;">
-        {% for i in order.items.all %}
-          <div class="card" style="padding:12px; box-shadow:none; border:1px solid #e5e7eb;">
-            <div style="display:flex; gap:12px; align-items:center;">
+        <div style="display:grid; gap:12px;">
+          {% for i in order.items.all %}
+            <div class="card" style="padding:12px; box-shadow:none; border:1px solid #e5e7eb;">
+              <div style="display:flex; gap:12px; align-items:center;">
 
-              <!-- мини-фото -->
-              <div style="width:84px; height:64px; border-radius:12px; overflow:hidden; background:#e5e7eb; flex:0 0 auto;">
-                {% if i.tour.image %}
-                  <img src="{{ i.tour.image.url }}" alt="{{ i.tour.title }}"
-                       style="width:100%; height:100%; object-fit:cover; display:block;">
-                {% endif %}
+                <!-- мини-фото -->
+                <div style="width:84px; height:64px; border-radius:12px; overflow:hidden; background:#e5e7eb; flex:0 0 auto;">
+                  {% if i.tour.image %}
+                    <img src="{{ i.tour.image.url }}" alt="{{ i.tour.title }}"
+                         style="width:100%; height:100%; object-fit:cover; display:block;">
+                  {% endif %}
+                </div>
+
+                <!-- инфо -->
+                <div style="flex:1 1 auto; min-width:0;">
+                  <div style="font-weight:900; line-height:1.2; margin-bottom:4px;">
+                    {{ i.tour.title }}
+                  </div>
+                  <div style="color:#64748b; font-size:13px;">
+                    {{ i.tour.country }}, {{ i.tour.city }} · {{ i.tour.duration }} дней
+                  </div>
+                </div>
+
+                <!-- количество -->
+                <div style="display:flex; align-items:center; gap:8px; flex:0 0 auto;">
+                  <a class="btn btn--ghost" href="{% url 'tours:qty_dec' i.id %}"
+                     style="padding:6px 10px; border-radius:12px; font-weight:900;">−</a>
+
+                  <div style="min-width:28px; text-align:center; font-weight:900;">
+                    {{ i.quantity }}
+                  </div>
+
+                  <a class="btn btn--ghost" href="{% url 'tours:qty_inc' i.id %}"
+                     style="padding:6px 10px; border-radius:12px; font-weight:900;">+</a>
+                </div>
+
+                <!-- цена -->
+                <div style="flex:0 0 auto; text-align:right; min-width:110px;">
+                  <div style="font-weight:900;">
+                    {{ i.total }} ₽
+                  </div>
+                  <div style="color:#64748b; font-size:12px;">
+                    {{ i.tour.price }} ₽ / шт
+                  </div>
+                </div>
+
               </div>
-
-              <!-- инфо -->
-              <div style="flex:1 1 auto; min-width:0;">
-                <div style="font-weight:900; line-height:1.2; margin-bottom:4px;">
-                  {{ i.tour.title }}
-                </div>
-                <div style="color:#64748b; font-size:13px;">
-                  {{ i.tour.country }}, {{ i.tour.city }} · {{ i.tour.duration }} дней
-                </div>
-              </div>
-
-              <!-- количество -->
-              <div style="display:flex; align-items:center; gap:8px; flex:0 0 auto;">
-                <a class="btn btn--ghost" href="{% url 'tours:qty_dec' i.id %}"
-                   style="padding:6px 10px; border-radius:12px; font-weight:900;">−</a>
-
-                <div style="min-width:28px; text-align:center; font-weight:900;">
-                  {{ i.quantity }}
-                </div>
-
-                <a class="btn btn--ghost" href="{% url 'tours:qty_inc' i.id %}"
-                   style="padding:6px 10px; border-radius:12px; font-weight:900;">+</a>
-              </div>
-
-              <!-- цена -->
-              <div style="flex:0 0 auto; text-align:right; min-width:110px;">
-                <div style="font-weight:900;">
-                  {{ i.total }} ₽
-                </div>
-                <div style="color:#64748b; font-size:12px;">
-                  {{ i.tour.price }} ₽ / шт
-                </div>
-              </div>
-
             </div>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <!-- Итог + оформление -->
-    <div class="card" style="padding:14px; position:sticky; top:16px;">
-      <div style="font-weight:900; margin-bottom:10px;">Оформление заказа</div>
-
-      <div class="card" style="padding:12px; box-shadow:none; border:1px solid #e5e7eb; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; gap:10px;">
-          <div style="color:#64748b;">Итого</div>
-          <div style="font-weight:900;">{{ order.total }} ₽</div>
+          {% endfor %}
         </div>
       </div>
 
-      <div class="field" style="margin-top:0;">
-        <label>Подтверждение паролем</label>
-        <input id="pwd" type="password" placeholder="Введите пароль">
-        <div id="msg" class="err"></div>
+      <!-- Итог + оформление -->
+      <div class="card" style="padding:14px; position:sticky; top:16px;">
+        <div style="font-weight:900; margin-bottom:10px;">Оформление заказа</div>
+
+        <div class="card" style="padding:12px; box-shadow:none; border:1px solid #e5e7eb; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px;">
+            <div style="color:#64748b;">Итого</div>
+            <div style="font-weight:900;">{{ order.total }} ₽</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:0;">
+          <label>Подтверждение паролем</label>
+          <input id="pwd" type="password" placeholder="Введите пароль">
+          <div id="msg" class="err"></div>
+        </div>
+
+        <button id="confirmBtn" class="btn btn--primary" type="button"
+                onclick="confirmOrder()" style="width:100%; margin-top:10px;">
+          Сформировать заказ
+        </button>
       </div>
 
-      <button class="btn btn--primary" type="button" onclick="confirmOrder()" style="width:100%; margin-top:10px;">
-        Сформировать заказ
-      </button>
-
-    
     </div>
+  </div>
 
+  <!-- Блок успеха (вне cartWrap, чтобы не исчезал) -->
+  <div id="cartSuccess" class="card" style="padding:16px; display:none; margin-top:16px;">
+    <div style="font-weight:900; margin-bottom:6px;">✅ Заказ сформирован</div>
+    <div style="color:#64748b; margin-bottom:12px;">
+      Заказ перенесён в личный кабинет.
+    </div>
+    <a class="btn btn--primary" href="{% url 'tours:profile' %}">Перейти в личный кабинет</a>
+    <a class="btn btn--ghost" href="{% url 'tours:catalog' %}" style="margin-left:8px;">В каталог</a>
   </div>
 
   <script>
@@ -107,9 +119,12 @@
 
     async function confirmOrder() {
       const msg = document.getElementById("msg");
+      const btn = document.getElementById("confirmBtn");
       msg.textContent = "";
 
       const pwd = document.getElementById("pwd").value;
+
+      btn.disabled = true;
 
       const res = await fetch("{% url 'tours:confirm_order' %}", {
         method: "POST",
@@ -120,13 +135,24 @@
         body: new URLSearchParams({ password: pwd })
       });
 
-      const data = await res.json();
+      let data = {};
+      try { data = await res.json(); } catch(e) {}
+
+      btn.disabled = false;
+
+      if (!res.ok) {
+        msg.textContent = "Ошибка запроса (" + res.status + ")";
+        return;
+      }
 
       if (data.error) {
         msg.textContent = data.error;
         return;
       }
-      window.location.reload();
+
+      // успех: скрываем корзину и показываем блок успеха
+      document.getElementById("cartWrap").style.display = "none";
+      document.getElementById("cartSuccess").style.display = "block";
     }
   </script>
 
@@ -137,4 +163,5 @@
     <a class="btn btn--primary" href="{% url 'tours:catalog' %}">Перейти в каталог</a>
   </div>
 {% endif %}
+
 {% endblock %}
