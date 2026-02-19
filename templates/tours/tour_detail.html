@@ -24,9 +24,10 @@
       </div>
       
 
-    <button class="btn btn--primary" style="margin-top:14px;">
-      В корзину
-    </button>
+      <a href="{% url 'tours:add_to_cart' tour.id %}" class="btn btn--primary">
+        В корзину
+        </a>
+
   </div>
 </div>
 {% endblock %}
