@@ -5,19 +5,16 @@ from .models import Tour, Category
 def catalog(request):
     tours = Tour.objects.filter(is_active=True)
 
-    # сортировка
     sort = request.GET.get('sort', '')
 
     if sort == 'duration':
-        tours = tours.order_by('-duration')  # по длительности (от больших)
+        tours = tours.order_by('-duration')  
     elif sort == 'title':
-        tours = tours.order_by('title')      # по названию
+        tours = tours.order_by('title')     
     elif sort == 'price':
-        tours = tours.order_by('price')      # по цене
-    else:
+        tours = tours.order_by('price')   
         tours = tours.order_by('-created_at')  
 
-    # фильтр по категории
     category = request.GET.get('category', '')
     if category:
         tours = tours.filter(category__slug=category)
