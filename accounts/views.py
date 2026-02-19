@@ -2,6 +2,8 @@ from django.contrib.auth import login
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_http_methods
+from django.contrib.auth import logout
+from django.shortcuts import redirect
 
 from .forms import RegisterForm, LoginForm
 
@@ -35,3 +37,9 @@ def login_view(request):
                 error = error[0]
 
     return render(request, "accounts/login.html", {"form": form, "error": error})
+
+
+def logout_view(request):
+    if request.method == "POST":
+        logout(request)
+    return redirect("/")

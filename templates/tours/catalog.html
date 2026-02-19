@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Каталог — TravelBooking{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Каталог туров</h1>
+
+<form method="get" class="card" style="padding:14px; margin-bottom:16px;">
+  <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <select name="sort" style="padding:10px 12px; border-radius:12px; border:1px solid #e5e7eb;">
+      <option value="" {% if not selected_sort %}selected{% endif %}>По новизне</option>
+      <option value="title" {% if selected_sort == 'title' %}selected{% endif %}>По названию</option>
+      <option value="price" {% if selected_sort == 'price' %}selected{% endif %}>По цене</option>
+      <option value="duration" {% if selected_sort == 'duration' %}selected{% endif %}>По длительности</option>
+    </select>
+    
+
+    <select name="category" style="padding:10px 12px; border-radius:12px; border:1px solid #e5e7eb;">
+      <option value="" {% if not selected_category %}selected{% endif %}>Все категории</option>
+      {% for c in categories %}
+        <option value="{{ c.slug }}" {% if selected_category == c.slug %}selected{% endif %}>{{ c.title }}</option>
+      {% endfor %}
+    </select>
+
+    <button class="btn btn--ghost" type="submit">Применить</button>
+    <a class="btn btn--ghost" href="{% url 'tours:catalog' %}">Сбросить</a>
+  </div>
+</form>
+
+{% if tours %}
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px;">
+    {% for t in tours %}
+    <a class="card" href="{% url 'tours:tour_detail' t.pk %}"
+   style="text-decoration:none; color:inherit; overflow:hidden;">
+
+  <div style="height:170px; background:#e5e7eb;">
+    {% if t.image %}
+      <img src="{{ t.image.url }}" alt="{{ t.title }}"
+           style="width:100%; height:100%; object-fit:cover; display:block;">
+    {% else %}
+      <div style="height:100%; display:flex; align-items:center; justify-content:center; color:#64748b;">
+        Нет фото
+      </div>
+    {% endif %}
+  </div>
+
+  <div style="padding:12px 12px 14px;">
+    <div style="font-weight:900; margin-bottom:4px;">{{ t.title }}</div>
+
+    <div style="color:#64748b; font-size:13px;">
+      {{ t.country }}, {{ t.city }}
+    </div>
+
+    <div style="color:#64748b; font-size:13px; margin-bottom:6px;">
+      {{ t.duration }} дней
+    </div>
+
+    <div style="font-weight:800;">
+      {{ t.price }} ₽
+    </div>
+  </div>
+</a>
+
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="muted">Нет туров по выбранным параметрам.</p>
+{% endif %}
+{% endblock %}

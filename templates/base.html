@@ -20,14 +20,23 @@
       
           <nav class="nav">
             <a class="nav__link" href="{% url 'pages:home' %}">Главная</a>
-            <a class="nav__link" href="{% url 'pages:catalog' %}">Каталог</a>
+            <a class="nav__link" href="{% url 'tours:catalog' %}">Каталог</a>
             <a class="nav__link" href="{% url 'pages:contacts' %}">Контакты</a>
           </nav>
       
           <div class="auth">
-            <a class="btn btn--ghost" href="{% url 'accounts:login' %}">Вход</a>
-<a class="btn btn--primary" href="{% url 'accounts:register' %}">Регистрация</a>
+            {% if user.is_authenticated %}
+              <span style="font-weight:800;">Привет, {{ user.username }}</span>
+              <form method="post" action="{% url 'accounts:logout' %}" style="margin:0;">
+                {% csrf_token %}
+                <button class="btn btn--ghost" type="submit">Выход</button>
+              </form>
+            {% else %}
+              <a class="btn btn--ghost" href="{% url 'accounts:login' %}">Вход</a>
+              <a class="btn btn--primary" href="{% url 'accounts:register' %}">Регистрация</a>
+            {% endif %}
           </div>
+          
         </div>
       </header>
       
