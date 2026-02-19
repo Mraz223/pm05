@@ -22,6 +22,11 @@
             <div style="color:#64748b; font-size:13px;">
               {{ o.created_at|date:"d.m.Y H:i" }} · Статус: <b>{{ o.get_status_display }}</b>
             </div>
+            {% if o.status == "canceled" and o.cancel_reason %}
+  <div style="margin-top:6px; color:#b91c1c; font-size:13px;">
+    <b>Причина отказа:</b> {{ o.cancel_reason }}
+  </div>
+{% endif %}
           </div>
           <div style="font-weight:900;">{{ o.total }} ₽</div>
         </div>

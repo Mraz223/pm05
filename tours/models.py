@@ -44,6 +44,7 @@ class Order(models.Model):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
+    cancel_reason = models.TextField("Причина отказа", blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_CART)
 
     def total(self):
@@ -52,6 +53,8 @@ class Order(models.Model):
     def __str__(self):
         return f"Заказ #{self.id} ({self.get_status_display()})"
 
+    def items_count(self):
+        return sum(i.quantity for i in self.items.all())
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, related_name="items", on_delete=models.CASCADE)
